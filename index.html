@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>产房日记</title>
+<!-- 微信分享/禁止下拉刷新 -->
+<script>
+// ⚠️ GitHub Pages 直连版：API Key 直接写在前端
+// 部署后如需更换 Key，只需修改下面这行
+var AI_API_KEY = 'sk-wdlunjvkugtqanittmjebigebtbymroaxoojwyddcjsxaqyu';
+
+// 微信JSSDK配置（部署后需替换真实参数）
+var WX_CONFIG = {
+    debug: false,
+    appId: '',          // ← 部署时填入公众号 AppID
+    timestamp: '',
+    nonceStr: '',
+    signature: '',
+    jsApiList: ['updateAppMessageShareData', 'updateTimelineShareData', 'hideOptionMenu']
+};
+</script>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--txt:#e6edf3;--dim:#8b949e;--muted:#484f58;
+--pink:#db4a8b;--purple:#a37cff;--cyan:#58a6ff;--green:#3fb950;--orange:#d29922;--red:#f85149}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Helvetica Neue',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-tap-highlight-color:transparent; -webkit-font-smoothing:antialiased}
+/* H5移动端适配 */
+@media(max-width:640px){
+    html{font-size:15px}
+    .gt{font-size:2.4rem}
+    .gs{font-size:.9rem}
+    .bp,.bs{min-width:180px;padding:.7rem 1.8rem}
+    .cpanel{padding:1.3rem;border-radius:14px}
+    .topbar{padding:.35rem .7rem}
+    .sp{padding:.8rem 1rem}
+    .stxt p{font-size:.95rem}
+    .cb{padding:.75rem .9rem;font-size:.92rem}
+    .ssbar{width:260px}
+    .npc-bub{padding:.8rem}
+    .npa{width:38px;height:38px;font-size:1.2rem}
+    .mbox{padding:1.3rem;border-radius:14px;max-width:95vw}
+    .nb{font-size:.78rem;padding:.45rem .3rem}
+    .si{font-size:1.3rem}
+    .db{font-size:.76rem;padding:.18rem .6rem}
+    /* 隐藏桌面端侧边栏按钮，改用底部入口 */
+    #btnStats{display:none}
+    .ssbar{position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;width:100% !important;border-left:none !important}
+    /* 底部安全区域 */
+    .botnav{padding-bottom:env(safe-area-inset-bottom,0)}
+}
+/* 微信内置浏览器优化 */
+.wx-browser .bp:hover{transform:none;box-shadow:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;outline:none}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@keyframes pl{0%,100%{box-shadow:0 0 10px rgba(219,74,139,.3)}50%{box-shadow:0 0 30px rgba(219,74,139,.6)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ni{from{opacity:0;transform:translateX(-50%)translateY(-12px)scale(.95)}to{opacity:1;transform:translateX(-50%)translateY(0)scale(1)}}
+@keyframes fu{from{opacity:1}to{opacity:0;transform:translateY(-35px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.screen{display:none;height:100vh}.screen.active{display:flex}
+#title-screen{align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,rgba(219,74,139,.07),transparent 60%),var(--bg)}
+.title-c{text-align:center;padding:2rem;z-index:1}
+.hb-icon{font-size:3.5rem;display:inline-block;animation:hb 1.6s ease-in-out infinite}
+.gt{font-size:3.2rem;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.08em;margin:.5rem 0}
+.gs{color:var(--dim);font-size:1.05rem;letter-spacing:.25em}
+.mbtns{display:flex;flex-direction:column;gap:.75rem;align-items:center;margin-top:2rem}
+.ft{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.82rem}
+.bp{background:linear-gradient(135deg,var(--pink),#c23d77);color:#fff;padding:.8rem 2.2rem;border-radius:12px;font-size:1rem;font-weight:600;min-width:220px;transition:all .25s}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(219,74,139,.35)}
+.bpl{animation:pl 2s ease infinite}
+.bs{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:.7rem 2rem;border-radius:12px;font-size:.95rem;min-width:220px;transition:all .25s}
+.bs:hover{background:rgba(255,255,255,.12)}
+#create-screen{justify-content:center;align-items:center;padding:1.5rem;background:var(--bg)}
+.cpanel{width:100%;max-width:650px;max-height:90vh;overflow-y:auto;background:var(--card);border-radius:16px;padding:2rem;border:1px solid var(--border)}
+.cpanel h2{text-align:center;font-size:1.5rem;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.fg{margin-bottom:1.3rem}.fg label{display:block;color:var(--dim);font-size:.9rem;font-weight:600;margin-bottom:.5rem}
+.fi{width:100%;padding:.7rem 1rem;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--txt);font-size:1rem;transition:border-color .2s}
+.fi:focus{border-color:var(--pink)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem}
+.tc{padding:1rem;border-radius:12px;border:2px solid var(--border);background:var(--bg);text-align:center;cursor:pointer;transition:all .2s}
+.tc:hover{border-color:rgba(219,74,139,.4)}.tc.sel{border-color:var(--pink);background:rgba(219,74,139,.1)}
+.tci{font-size:2rem;display:block;margin-bottom:.3rem}.tcn{font-weight:700;font-size:.95rem;display:block}.tcd{font-size:.76rem;color:var(--muted);margin-top:.25rem}
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.65rem}
+.bc{padding:.85rem .6rem;border-radius:10px;border:2px solid var(--border);background:var(--bg);text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:all .2s}
+.bc:hover{border-color:rgba(163,124,255,.4)}.bc.sel{border-color:var(--purple);background:rgba(163,124,255,.1)}
+.ap{background:rgba(255,255,255,.03);border-radius:12px;padding:1.1rem;margin-top:1rem;border:1px solid var(--border)}
+.ar{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem}.al{min-width:68px;font-size:.84rem;color:var(--dim)}
+.abw{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.abf{height:100%;border-radius:4px;transition:width .4s ease}
+.fk{background:linear-gradient(90deg,var(--purple),#c49bff)}.fsk{background:linear-gradient(90deg,var(--cyan),#79c0ff)}
+.fe{background:linear-gradient(90deg,var(--pink),#f490ba)}.fr{background:linear-gradient(90deg,var(--orange),#e3b341)}.fc{background:linear-gradient(90deg,var(--green),#56d364)}
+.av{min-width:28px;text-align:right;font-weight:700;font-size:.86rem;font-family:monospace}
+.act-row{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem}
+
+#game-screen{flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1.2rem;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-shrink:0;z-index:10}
+.di{display:flex;align-items:center;gap:.7rem}
+.db{background:linear-gradient(135deg,var(--pink),var(--purple));padding:.22rem .78rem;border-radius:18px;font-size:.84rem;font-weight:600}
+.pt{background:rgba(255,255,255,.07);padding:.2rem .6rem;border-radius:10px;font-size:.78rem;color:var(--dim)}
+.tbs{display:flex;gap:.4px}
+.ibtn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--dim);font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ibtn:hover{background:rgba(255,255,255,.13);color:var(--txt)}
+
+.main-area{flex:1;display:flex;overflow:hidden}
+.sp{flex:1;padding:1.2rem 1.5rem;overflow-y:auto;scroll-behavior:smooth}
+.sp::-webkit-scrollbar{width:5px}.sp::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+.shdr{display:flex;align-items:center;gap:.6rem;padding-bottom:.8rem;margin-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.si{font-size:1.6rem}.shdr h3{font-size:1.15rem;font-weight:700;flex:1}
+.stm{font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.15rem .6rem;border-radius:8px}
+.stxt{min-height:80px;margin-bottom:1.2rem}
+.stxt p{margin-bottom:.85rem;font-size:.98rem;line-height:1.8;color:rgba(230,237,243,.9);text-indent:2em}
+.npc-bub{display:flex;gap:.8rem;margin:1.2rem 0;padding:1rem;border-radius:14px;background:rgba(255,255,255,.03);border-left:3px solid var(--cyan);animation:fadeIn .3s ease}
+.npc-bub.m-w{border-left-color:var(--green)}.npc-bub.m-s{border-left-color:var(--orange)}.npc-bub.m-c{border-left-color:var(--red)}
+.npa{width:44px;height:44px;border-radius:50%;background:#21262d;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:2px solid rgba(255,255,255,.08)}
+.npb{flex:1}.npn{font-weight:700;font-size:.86rem;margin-bottom:.3em}
+.npc-bub.m-w .npn{color:var(--green)}.npc-bub.m-s .npn{color:var(--orange)}.npc-bub.m-c .npn{color:var(--red)}
+.npt{color:var(--cyan)}.npc-bub.m-w .npt{color:var(--green)}
+.nptx{font-size:.95rem;line-height:1.65;color:rgba(230,237,243,.87)}
+.ca{display:flex;flex-direction:column;gap:.6rem;margin:1.2rem 0}
+.cb{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.1rem;border-radius:11px;border:2px solid var(--border);background:rgba(255,255,255,.03);font-size:.95rem;text-align:left;width:100%;transition:all .2s}
+.cb:hover:not(:disabled){border-color:var(--pink);background:rgba(219,74,139,.06);transform:translateX(4px)}
+.cb:disabled{opacity:.3}
+.cn{width:26px;height:26px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;color:#fff}
+.cb.t-sk .cn{background:var(--cyan)}.cb.t-so .cn{background:var(--green)}.cb.t-rk .cn{background:var(--red)}
+.cont-a{text-align:center;margin:1.5rem 0}
+.ld-box{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:2.5rem}
+.spn{width:36px;height:36px;border:3px solid rgba(255,255,255,.08);border-top-color:var(--pink);border-radius:50%;animation:spin .7s linear infinite}
+.ld-txt{color:var(--muted);font-size:.88rem}
+
+.ssbar{width:290px;background:var(--card);border-left:1px solid var(--border);overflow-y:auto;padding:1rem;display:none;flex-shrink:0}
+.ssbar.open{display:block}
+.sshr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.sshr h4{font-size:1rem}.clx{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.07);color:var(--dim);font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.pic{display:flex;align-items:center;gap:.8rem;padding:.8rem;background:rgba(255,255,255,.03);border-radius:11px;margin-bottom:1rem}
+.pav{font-size:2.2rem}.pns{font-weight:700;font-size:1rem;display:block}.plv{font-size:.78rem;color:var(--muted)}
+.slbl{font-size:.8rem;color:var(--muted);margin-bottom:.6em;text-transform:uppercase;letter-spacing:.06em}
+.sir{margin-bottom:.7em}.sit{display:flex;align-items:center;gap:.4em;margin-bottom:.2em}
+.sic{font-size:.88rem}.sin{flex:1;font-size:.82rem;color:var(--dim)}.siv{font-weight:700;font-size:.82rem;font-family:monospace}
+.sbo{height:7px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}.sbi{height:100%;border-radius:3px;transition:width .5s ease}
+.ri{display:flex;align-items:center;gap:.4em;margin-bottom:.55em;font-size:.8em}
+.rbf{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}.rbi{height:100%;border-radius:2px;transition:width .4s;background:var(--muted)}
+.rbi.good{background:var(--green)!important}.rbi.bad{background:var(--red)!important}.rbi.neu{background:var(--orange)!important}
+
+.botnav{display:flex;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);border-top:1px solid var(--border);flex-shrink:0}
+.nb{flex:1;padding:.55rem;background:transparent;color:var(--muted);font-size:.83rem;display:flex;align-items:center;justify-content:center;gap:.35em;transition:all .2s}
+.nb:hover{background:rgba(255,255,255,.04);color:var(--dim)}.nb.on{background:rgba(219,74,139,.1);color:var(--pink)}
+
+.afloat{position:fixed;bottom:80px;right:310px;display:flex;flex-direction:column;gap:.35em;z-index:50;pointer-events:none}
+.afloat span{display:inline-flex;align-items:center;gap:.25em;padding:.28em .7em;border-radius:7px;font-size:.82em;font-weight:700;animation:fu 2.2s ease forwards}
+.aup{background:rgba(63,185,80,.18);color:var(--green)}.adn{background:rgba(248,81,73,.18);color:var(--red)}
+
+.notif{position:fixed;top:16px;left:50%;transform:translateX(-50%);padding:.65em 1.5em;border-radius:11px;font-size:.9em;font-weight:600;z-index:200;display:flex;align-items:center;gap:.5em;animation:ni .3s ease forwards}
+.ns-ok{background:rgba(63,185,80,.92);color:#fff}.ns-warn{background:rgba(210,153,34,.92);color:#fff}.ns-err{background:rgba(248,81,73,.92);color:#fff}.ns-info{background:rgba(88,166,255,.92);color:#fff}
+
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:1.5rem}
+.modal.on{display:flex}
+.mbox{background:var(--card);border-radius:16px;padding:1.8rem;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;border:1px solid var(--border)}
+.mbox h2{margin-bottom:1.3rem;font-size:1.3rem}
+.sg{margin-bottom:1.3rem}.sg>label{display:block;font-weight:700;margin-bottom:.65em;font-size:.9em}
+.srw{display:flex;justify-content:space-between;align-items:center;padding:.6em 0;border-bottom:1px solid var(--border)}
+.sslider{width:120px;accent-color:var(--pink)}
+.tog{position:relative;display:inline-block;width:44px;height:24px}.tog input{display:none}
+.togt{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.14);border-radius:24px;cursor:pointer;transition:.25s}
+.togt::before{content:'';position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s}
+.tog input:checked+.togt{background:var(--pink)}.tog input:checked+.togt::before{transform:translateX(20px)}
+.apinote{font-size:.75em;color:var(--muted);margin-top:.5em}
+.ssl{display:flex;flex-direction:column;gap:.7em;margin-bottom:1.3em}
+.ssitem{padding:.85em 1.1em;border-radius:11px;border:2px solid var(--border);background:rgba(255,255,255,.02);cursor:pointer;transition:.2s}
+.ssitem:not(.empty):hover{border-color:var(--pink);background:rgba(219,74,139,.05)}
+.ssitem.empty{opacity:.35;cursor:default}
+.ssitem strong{font-size:.95em}.ssmeta{font-size:.78em;color:var(--muted);margin-top:.15em}
+
+#end-screen{justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(163,124,255,.08),transparent 60%),var(--bg)}
+.ec{padding:2.5rem;max-width:500px}.ei{font-size:5rem;margin-bottom:1rem}
+.et{font-size:2.2rem;font-weight:800;margin-bottom:1rem}
+.edesc{font-size:1.05rem;color:var(--dim);line-height:1.8;margin-bottom:1.5rem}
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-bottom:2em}
+.sci{background:rgba(255,255,255,.04);padding:.7em;border-radius:10em;border:1px solid var(--border)}
+.sci .sl{font-size:.78em;color:var(--muted)}.sci .sv{font-size:1.3em;font-weight:700;margin-top:.2em}
+/* Typing cursor for streaming text */
+.typing-cursor{display:inline-block;width:2px;height:1em;background:var(--pink);animation:blink .7s infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- ========== TITLE SCREEN ========== -->
+<div id="title-screen" class="screen active">
+<div class="title-c">
+<div style="margin-bottom:2.5rem">
+<span class="hb-icon">&#x2764;&#xFE0F;</span>
+<h1 class="gt">产房日记</h1>
+<p class="gs">一个实习助产士的180天</p>
+</div>
+<div class="mbtns">
+<button class="bp bpl" id="btnStart" onclick="if(typeof startNewGame==='function')startNewGame();else alert('Loading...');">&#x1F3AE; 开始新游戏</button>
+<button id="btnContinue" class="bs" style="display:none">&#x1F4C2; 继续游戏</button>
+<button id="btnSet" class="bs" onclick="if(typeof openSettings==='function')openSettings();else alert('Loading...');">&#x2699;&#xFE0F; 设置</button>
+</div>
+<div class="ft"><p>AI驱动 · 每次冒险都不同</p><p style="font-size:.72em;opacity:.6">Powered by SiliconFlow</p></div>
+</div>
+</div>
+
+<!-- ========== CREATE CHARACTER SCREEN ========== -->
+<div id="create-screen" class="screen">
+<div class="cpanel">
+<h2>&#x2728; 创建你的角色</h2>
+<div class="fg"><label>你的名字</label><input class="fi" id="inpName" placeholder="输入角色姓名 (最多10字)" maxlength="10"></div>
+<div class="fg"><label>性格倾向 (影响初始属性)</label><div class="tg" id="traitGrid"></div></div>
+<div class="fg"><label>选择一项初始优势</label><div class="bg" id="bonusGrid"></div></div>
+<div class="ap" id="attrPreview" style="display:none"><h4 style="color:var(--dim);font-size:.88em;margin-bottom:.7em">属性预览</h4><div id="attrBars"></div></div>
+<div class="act-row"><button class="bs" id="btnBack">返回</button><button class="bp" id="btnConfirm" disabled>确认，开始实习!</button></div>
+</div>
+</div>
+
+<!-- ========== GAME SCREEN ========== -->
+<div id="game-screen" class="screen">
+<div class="topbar">
+<div class="di"><span class="db">第 <strong id="dispDay">1</strong> 天</span><span id="dispPhase" style="font-size:.82rem;color:var(--dim)">岗前培训</span></div>
+<div class="tbs"><button class="ibtn" id="btnStats" title="属性面板">&#x1F4CA;</button><button class="ibtn" id="btnSave" title="保存">&#x1F4BE;</button><button class="ibtn" id="btnSet2" title="设置">&#x2699;&#xFE0F;</button></div>
+</div>
+<div class="main-area">
+<div class="sp" id="storyPanel">
+<div class="shdr"><span class="si" id="scIcon">&#x1F4CD;</span><h3 id="scTitle">欢迎来到产科</h3><span class="stm" id="scTime">08:00</span></div>
+<div class="stxt" id="storyText"></div>
+<div id="npcContainer"></div>
+<div class="ca" id="choicesArea"></div>
+<div class="cont-a" id="contArea" style="display:none"><button class="bp" id="btnContinueG">继续 &#x25B8;</button></div>
+<div class="ld-box" id="ldBox" style="display:none"><div class="spn"></div><p class="ldTxt" id="ldTxt">正在生成内容...</p></div>
+</div>
+<div class="ssbar" id="statsBar">
+<div class="sshr"><h4>&#x1F4CA; 角色状态</h4><button class="clx" id="closeStats">&times;</button></div>
+<div class="pic"><div class="pav">&#x1F469;&#x200D;&#x2695;&#xFE0F;</div><div><span class="pns" id="stName">--</span><span class="plv">Lv.<span id="stLevel">1</span></span></div></div>
+<div class="slbl">核心属性</div><div id="statAttrs"></div>
+<div class="slbl" style="margin-top:1.2em">人际关系</div><div id="statRels"></div>
+</div>
+</div>
+<div class="botnav">
+<button class="nb on" data-loc="office">&#x1F4CB; 护理站</button><button class="nb" data-loc="ward">&#x1F3E5; 病房</button><button class="nb" data-loc="delivery">&#x1F476; 产房</button><button class="nb" data-loc="rest">&#x2615; 休息室</button><button class="nb" id="btnSet2" style="color:var(--dim)">&#x2699;</button>
+</div>
+</div>
+
+<!-- ========== SETTINGS MODAL ========== -->
+<div class="modal" id="setModal"><div class="mbox">
+<h2>&#x2699;&#xFE0F; 设置</h2>
+<div class="sg"><label>AI 模型</label>
+<select class="fi" id="setModel">
+<option value="Qwen/Qwen3-8B">通义千问3-8B (推荐，均衡)</option>
+<option value="Qwen/Qwen3-32B">通义千问3-32B (更强推理)</option>
+<option value="deepseek-ai/DeepSeek-V3-0324">DeepSeek-V3 (长文本)</option>
+</select>
+<p class="apinote" style="color:var(--dim)">GitHub Pages 部署版 · API Key 已内置</p></div>
+<div class="sg"><label>游戏设置</label>
+<div class="srw"><span>文字速度</span><input class="sslider" type="range" id="setSpeed" min="5" max="60" value="20"></div>
+<div class="srw"><span>自动保存</span><label class="tog"><input type="checkbox" id="setAuto" checked><span class="togt"></span></label></div></div>
+<button class="bp" id="btnSaveSet" style="width:100%">保存设置</button>
+</div></div>
+
+<!-- ========== LOAD MODAL ========== -->
+<div class="modal" id="loadModal"><div class="mbox">
+<h2>&#x1F4C2; 选择存档</h2><div class="ssl" id="slotList"></div>
+<button class="bs" id="btnCloseLoad" style="width:100%">返回</button>
+</div></div>
+
+<!-- ========== END SCREEN ========== -->
+<div id="end-screen" class="screen">
+<div class="ec">
+<div class="ei" id="endIcon">&#x2728;</div>
+<h1 class="et" id="endTitle">结局标题</h1>
+<p class="edesc" id="endDesc">结局描述...</p>
+<div class="scgrid" id="scoreGrid"></div>
+<button class="bp bpl" id="btnRetry">&#x1F504; 重新开始</button>
+</div>
+</div>
+
+<div id="notifBox"></div>
+<div id="attrFloat" class="afloat"></div>
+
+<script>
+// ==================== UTILS ====================
+function $(id){return document.getElementById(id);}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)});}
+
+function notify(msg,tp,ico){
+    tp=tp||'info';ico=ico||'\u2139\uFE0F';
+    var c='notif ns-'+tp,d=document.createElement('div');
+    d.className=c;d.innerHTML=ico+' '+msg;$('notifBox').appendChild(d);
+    setTimeout(function(){d.remove()},3000);
+}
+
+function showScreen(id){
+    // Support both naming: 'screen-create' and 'create-screen'
+    var el=document.getElementById('screen-'+id);
+    if(!el)el=document.getElementById(id+'-screen');
+    if(!el){console.warn('[DD] screen not found:',id);return;}
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+    el.classList.add('active');
+}
+
+// ==================== CONFIG ====================
+var CFG={
+    MAX_DAY:180,
+    PHASES:[['orientation','\u5C97\u524D\u57F9\u8BAD',1,7],['early','\u65E9\u671F\u5B9E\u4E60',8,30],['middle','\u4E2D\u671F\u6210\u957F',31,90],['late','\u72EC\u7ACB\u503C\u73ED',91,150],['final','\u6BD5\u4E1A\u8003\u6838',151,180]],
+    LOCS:{office:['\u62A4\u7406\u7AD9','\uD83D\uDCCB'],ward:['\u75C5\u623F','\uD83C\uDFE5'],delivery:['\u4EA7\u623F','\uD83D\uDC76'],rest:['\u4F11\u606F\u5BA4','\u2615']},
+    ATTRS:[
+        ['knowledge','\u4E13\u4E1A\u77E5\u8BC6','\uD83D\uDCDA',30],
+        ['skill','\u64CD\u4F5C\u6280\u80FD','\uD83D\uDCAA',20],
+        ['emotion','\u60C5\u7EEA\u7BA1\u7406','\u2764\uFE0F',50],
+        ['resilience','\u6297\u538B\u80FD\u529B','\uD83D\uDEE1',40],
+        ['communication','\u6C9F\u901A\u80FD\u529B','\uD83D\uDCAC',45]
+    ],
+    TRAITS:[
+        ['diligent','\uD83D\uDCD6','\u52E4\u594B\u597D\u5668','+\u77E5\u8BC6+\u6280\u80FD',{knowledge:15,skill:10}],
+        ['calm','\uD83D\uDCD8','\u6C89\u7A33\u51B7\u9759','+\u60C5\u7EEA+\u6297\u538B',{emotion:20,resilience:15}],
+        ['warm','\uD83D\uDC9D','\u6E29\u6696\u8D34\u5FC3','+\u6C9F\u901A+\u60C5\u7EEA',{communication:20,emotion:10}],
+        ['sharp','\u26A1','\u654F\u9510\u679C\u65AD','+\u6280\u80FD+\u6297\u538B',{skill:15,resilience:10}]
+    ],
+    BONUSES:[
+        ['knowledge','\uD83D\uDCDA','\u7406\u8BBA\u57FA\u7840\u624E\u5B9E',{knowledge:25}],
+        ['skill','\uD83D\uDD28','\u52A8\u624B\u80FD\u529B\u5F3A',{skill:25}],
+        ['emotion','\uD83D\uDC38','\u5FC3\u6001\u5E73\u548C',{emotion:25}],
+        ['social','\uD83D\uDCCD','\u5584\u4E8E\u6C9F\u901A',{communication:25}]
+    ]
+};
+
+// ==================== NPCS ====================
+var NPCS=[
+    ['mentor_zhang','\u5F20\u5A77\u8001\u5E08','\uD83D\uDC69\u200D\u2695\uFE0F','\u5E26\u6559\u8001\u5E08','\u4EA7\u79D1\u8D44\u6DF1\u52A9\u4EA7\uFF0C20\u5E74\u7ECF\u9A8C\u3002\u5916\u8868\u4E25\u5386\u4F46\u5185\u5FC3\u5173\u6000\u3002',50],
+    ['colleague_xiaomei','\u6653\u6885','\uD83D\uDC69','\u540C\u5C4A\u5B9E\u4E60\u751F','\u548C\u4F60\u540C\u671F\u7684\u597D\u53CB\uFF0C\u4E92\u76F8\u5410\u69FD\u3001\u4E92\u76F8\u652F\u6301\u3002',60],
+    ['patient_li','\u674E\u96EF','\uD83D\uDCB9','\u521D\u4EA7\u5988','25\u5C81\u7B2C\u4E00\u6B21\u6000\u5B55\uFF0C\u7D27\u5F20\u53C8\u671F\u5F85\u3002',45],
+    ['family_wang','\u738B\u5148\u751F','\uD83D\uDC68','\u5BB6\u5C5E','\u5E74\u8F7B\u7684\u65B0\u624B\u7238\u7238\uFF0C\u6BD4\u5BB6\u5B50\u8FD8\u7D27\u5F20\u3002',35],
+    ['doctor_chen','\u9648\u533B\u751F','\uD83D\uDC68\u200D\u2695\uFE0F','\u4E3B\u6CBB\u533B\u5E08','\u79D1\u91CC\u7684\u6280\u672F\u62C5\u5F53\uFF0C\u8BF4\u8BDD\u76F4\u63A5\u3002',30],
+    ['patient_elderly','\u5F20\u963F\u5A22','\uD83D\uDC75','\u9AD8\u9F84\u4EA7\u5988','42\u5C81\u4E8C\u80CE\u5988\u5988\uFF0C\u6709\u5A55\u5A29\u671F\u7CD6\u5C3F\u75C5\u53F2\u3002',40]
+];
+
+// ==================== STORY DATA ====================
+// All text uses proper Unicode escapes - NO truncated sequences
+var STORIES={};
+STORIES['start']={
+    title:'\u62A5\u5230\u7B2C\u4E00\u5929',icon:'\uD83C\uDFE7',time:'08:00',loc:'office',
+    text:[
+        '\u4F60\u7AD9\u5728\u5E02\u5987\u5E7C\u4FDD\u5065\u9662\u4EA7\u79D1\u7684\u95E8\u53E3\u3002',
+        '\u6668\u5149\u900F\u8FC7\u8D70\u5ECA\u7684\u7A97\u6237\u6D12\u8FDB\u6765\u3002',
+        '\u6D88\u6BD2\u6C34\u7684\u6C14\u5473\u6DF7\u5408\u7740\u6DE1\u6DE1\u7684\u5976\u7C89\u5473\u98CE\u8FDB\u9F3B\u8154\u3002',
+        '\u201C\u4F60\u5C31\u662F\u65B0\u6765\u7684\u5B9E\u4E60\u751F\uFF1F\u201D',
+        '\u4E00\u4E2A\u6E05\u4EAE\u7684\u58F0\u97F3\u3002\u4F60\u62AC\u5934\uFF0C\u770B\u5230\u4E00\u4F4D\u4E2D\u5E74\u5973\u533B\u751F\u6B63\u770B\u7740\u4F60\uFF0C\u773C\u89D2\u5E26\u7740\u6E29\u548C\u7684\u7B11\u610F\u3002',
+        '\u201C\u6211\u662F\u5F20\u5A77\uFF0C\u4F60\u7684\u5E26\u6559\u8001\u5E08\u3002\u201D\u5979\u5FAE\u5FAE\u70B9\u5934\uFF0C\u63A5\u7740\u8BF4\uFF1A\u201C\u4EA7\u79D1\u7684\u8282\u594F\u5F88\u5FEB\uFF0C\u538B\u529B\u4E5F\u4E0D\u5C0F\u3002\u505A\u597D\u5FC3\u7406\u51C6\u5907\u4E86\u5417\uFF1F\u201D',
+        '\u4F60\u7684\u5FC3\u810F\u731B\u5730\u8DF3\u4E86\u4E00\u4E0B\u3002'
+    ],
+    choices:[
+        {t:'\u201C\u6211\u5DF2\u7ECF\u51C6\u5907\u597D\u4E86\uFF01\u8BF7\u591A\u591A\u6307\u6559\uFF01\u201D',ac:{communication:5}},
+        {t:'\uFF08\u7D27\u5F20\u5730\u70B9\u70B9\u5934\uFF09\u201C\u662F\u7684\u2026\u2026\u6211\u4F1A\u52AA\u529B\u201D',ac:{resilience:3}},
+        {t:'\u201C\u8BF4\u5B9E\u8BDD\u6709\u70B9\u7D27\u5F20\uFF0C\u4F46\u4E0D\u4F1A\u9000\u7F29\u201D',ac:{emotion:5,communication:5}}
+    ]
+};
+STORIES['tour']={
+    title:'\u79D1\u5BA4\u5DE1\u89C8',icon:'\uD83D\uDCDE',time:'09:00',loc:'ward',
+    text:[
+        '\u5F20\u5A77\u8001\u5E08\u5E26\u7740\u4F60\u7A7F\u8FC7\u957F\u957F\u7684\u8D70\u5ECA\u3002',
+        '\u5DE6\u8FB9\u662F\u75C5\u623F\u533A\u2014\u2014\u4F60\u80FD\u770B\u5230\u51E0\u4F4D\u51C6\u5988\u5988\u6216\u5750\u6216\u8EB2\u5728\u5E8A\u4E0A\u3002',
+        '\u201C\u4EA7\u623F\u5728\u6700\u91CC\u9762\u3002\u201D\u5F20\u5A77\u7684\u58F0\u97F3\u4E0D\u9AD8\uFF0C\u4F46\u6BCF\u4E2A\u5B57\u90FD\u5F88\u6E05\u6670\u3002',
+        '\u5979\u5728\u4E00\u5F20\u75C5\u5E8A\u524D\u505C\u4E0B\u3002',
+        '\u201C\u8FD9\u662F6\u5E8A\u7684\u674E\u96EF\uFF0C38\u5468+3\uFF0C\u521D\u4EA7\u5988\u3002\u4ECA\u5929\u4F60\u6765\u7ED9\u5979\u505A\u4E00\u6B21\u57FA\u7840\u68C0\u67E5\u2014\u2014\u91CF\u8840\u538B\u3001\u542C\u80CE\u5FC3\u3002\u6211\u770B\u7740\u4F60\u505A\u3002'
+    ],
+    choices:[
+        {t:'\u4ED4\u7EC6\u56DE\u5FC6\u8BFE\u672C\u64CD\u4F5C\u6D41\u7A0B\uFF0C\u4E00\u6B65\u6B65\u6765',ac:{knowledge:5}},
+        {t:'\u5148\u548C\u674E\u96EF\u804A\u51E0\u53E5\uFF0C\u7F13\u89E3\u5979\u7684\u7D27\u5F20',ac:{communication:8}},
+        {t:'\u6DF1\u5438\u4E00\u53E3\u6C14\u76F4\u63A5\u5F00\u59CB\u64CD\u4F5C',ac:{skill:5,resilience:3}}
+    ]
+};
+
+// ==================== GAME ENGINE ====================
+var S=null;
+
+function newGame(charData){
+    var attrs={};
+    for(var i=0;i<CFG.ATTRS.length;i++)attrs[CFG.ATTRS[i][0]]=CFG.ATTRS[i][3];
+    for(var t=0;t<CFG.TRAITS.length;t++){
+        if(CFG.TRAITS[t][0]===(charData.trait||'')){
+            var kb=CFG.TRAITS[t][4];for(var k in kb){attrs[k]=(attrs[k]||0)+kb[k];}
+        }
+    }
+    for(var b=0;b<CFG.BONUSES.length;b++){
+        if(CFG.BONUSES[b][0]===(charData.bonus||'')){
+            var ef=CFG.BONUSES[b][3];for(var k in ef){attrs[k]=(attrs[k]||0)+ef[k];}
+        }
+    }
+    for(var k in attrs){attrs[k]=Math.max(0,Math.min(100,attrs[k]));}
+    
+    S={
+        v:'1.0',ts:Date.now(),
+        player:{name:(charData.name||'\u6797\u5C0F\u79BE'),trait:charData.trait,bonus:charData.bonus,
+               level:1,exp:0,expNext:100,attrs:attrs},
+        day:1,phase:'orientation',timeSlot:0,location:'office',
+        npcRel:{},achievements:[],
+        stats:{da:0,ds:0,eh:0,ph:0,cm:0},
+        flags:{},log:[]
+    };
+    for(var n=0;n<NPCS.length;n++){S.npcRel[NPCS[n][0]]={rel:NPCS[n][5],history:[]};}
+    return S;
+}
+
+function modAttr(ch){
+    if(!S)return[];
+    var r=[];
+    for(var k in ch){
+        if(!S.player.attrs.hasOwnProperty(k))continue;
+        var o=S.player.attrs[k],nv=Math.max(0,Math.min(100,o+(ch[k]||0)));
+        S.player.attrs[k]=nv;r.push({attr:k,delta:ch[k],old:o,nv:nv});
+    }
+    return r;
+}
+
+function addExp(n){
+    if(!S)return false;
+    S.player.exp+=n;
+    var up=false;
+    while(S.player.exp>=S.player.expNext){S.player.exp-=S.player.expNext;S.player.level++;S.player.expNext=Math.floor(S.player.expNext*1.5);up=true;}
+    return up;
+}
+
+function modRel(nid,delta){
+    if(!S||!S.npcRel[nid])return 50;
+    S.npcRel[nid].rel=Math.max(0,Math.min(100,S.npcRel[nid].rel+(delta||0)));
+    return S.npcRel[nid].rel;
+}
+function getRel(nid){return(S&&S.npcRel&&S.npcRel[nid])?S.npcRel[nid].rel:50;}
+
+function advanceDay(){
+    if(!S)return null;
+    S.day++;S.timeSlot=0;
+    var np='orientation';
+    for(var p=0;p<CFG.PHASES.length;p++){
+        if(S.day>=CFG.PHASES[p][2]&&S.day<=CFG.PHASES[p][3]){np=CFG.PHASES[p][1];break;}
+    }
+    var changed=S.phase!==np;S.phase=np;
+    return{day:S.day,phase:np,changed:changed};
+}
+
+function checkEnd(){
+    if(!S)return null;
+    var a=S.player.attrs;
+    if(a.emotion<=5)return{ended:true,type:'bad',icon:'\uD83D\uDCA9',title:'\u5FC3\u529B\u4EA4\u7601',desc:'\u957F\u671F\u7684\u538B\u529B\u8BA9\u4F60\u8EAB\u5FC3\u4FF1\u60B9\u2026\u2026'};
+    if(a.resilience<=5)return{ended:true,type:'bad',icon:'\uD83D\uDCA9',title:'\u4FE1\u5FC3\u5D29\u58AE',desc:'\u90A3\u6B21\u7A81\u53D1\u4E8B\u4EF6\u5F7B\u5E95\u51FB\u57AE\u4E86\u4F60'};
+    if(S.day>=CFG.MAX_DAY)return calcEnding();
+    return null;
+}
+
+function calcEnding(){
+    var a=S.player.attrs,st=S.stats;
+    var avg=(a.knowledge+a.skill+a.emotion+a.resilience+a.communication)/5;
+    var relTotal=0,rcount=0;
+    for(var k in S.npcRel){relTotal+=S.npcRel[k].rel;rcount++;}
+    var rAvg=rcount>0?relTotal/rcount:50;
+    var score=avg*0.5+rAvg*0.3+Math.min(st.ds*3,100)*0.2;
+    if(score>=80)return{ended:true,type:'perfect',icon:'\u2728',title:'\u661F\u5149\u52A9\u4EA7\u58EB',desc:'\u4F60\u4E0D\u53EA\u6210\u4E3A\u5408\u683C\u7684\u52A9\u4EA7\u58EB\uFF0C\u66F4\u662F\u6240\u6709\u4EBA\u4FE1\u8D56\u7684\u5B58\u5728\u3002',score:score};
+    if(score>=60)return{ended:true,type:'good',icon:'\uD83C\uDF1F',title:'\u5408\u683C\u52A9\u4EA7\u58EB',desc:'180\u5929\u7684\u7837\u5386\u8BA9\u4F60\u6210\u957F\u4E3A\u72EC\u5F53\u4E00\u9762\u7684\u4EBA\u3002\u524D\u65B9\u8FD8\u6709\u8DEF\u8981\u8D70\u3002',score:score};
+    if(score>=40)return{ended:true,type:'normal',icon:'\uD83D\uDCDD',title:'\u4ECD\u5728\u8DEF\u4E0A',desc:'\u5B9E\u4E60\u7ED3\u675F\u4E86\uFF0C\u4F46\u4F60\u611F\u89C9\u8FD8\u6709\u592A\u591A\u8981\u5B66\u3002',score:score};
+    return{ended:true,type:'bad',icon:'\uD83D\uDC94',title:'\u9057\u61BE\u79BB\u573A',desc:'\u8FD9\u6BB5\u7ECF\u5386\u5E76\u4E0D\u5982\u9884\u671F\u3002',score:score};
+}
+
+function saveGame(slot){
+    try{localStorage.setItem('dd_s'+slot,JSON.stringify({...S,savedAt:Date.now()}));
+        localStorage.setItem('dd_as',JSON.stringify({...S,savedAt:Date.now()}));return true;}catch(e){return false;}
+}
+function loadGame(slot){
+    try{var d=JSON.parse(localStorage.getItem('dd_s'+slot));if(d){S=d;return S;}return null;}catch(e){return null;}
+}
+function hasSave(){for(var i=0;i<3;i++)if(localStorage.getItem('dd_s'+i))return true;return!!localStorage.getItem('dd_as');}
+
+// ==================== AI MODULE (GitHub Pages 直连版) ====================
+// GitHub Pages 静态部署：前端直连硅基流动 API
+// ⚠️ API Key 会出现在源码中，仅供个人项目/小范围使用
+var AIcfg={
+    base:'https://api.siliconflow.cn/v1',
+    model:'Qwen/Qwen3-8B',
+    maxTok:2048,
+    temp:0.85
+};
+
+function aiLoadCfg(){
+    try{var c=JSON.parse(localStorage.getItem('dd_ai'));if(c)Object.assign(AIcfg,c);}catch(e){}
+    if($('setModel')&&AIcfg.model)$('setModel').value=AIcfg.model;
+}
+function aiSaveCfg(){try{localStorage.setItem('dd_ai',JSON.stringify(AIcfg));}catch(e){}}
+
+async function aiCall(msgs,onChunk,onDone,onErr){
+    try{
+        console.log('[DD] Calling AI:', AIcfg.base, 'model:', AIcfg.model);
+        
+        var resp=await fetch(AIcfg.base+'/chat/completions',{
+            method:'POST',
+            headers:{'Content-Type':'application/json','Authorization':'Bearer '+AI_API_KEY},
+            body:JSON.stringify({
+                model:AIcfg.model,
+                messages:msgs,
+                max_tokens:AIcfg.maxTok,
+                temperature:AIcfg.temp,
+                stream:true
+            })
+        });
+        
+        if(!resp.ok){ 
+            var ed=await resp.json().catch(function(){}); 
+            throw new Error(ed?.error?.message||'API 错误 '+resp.status); 
+        }
+        
+        var reader=resp.body.getReader(),dec=new TextDecoder(),buf='',full='';
+        while(true){
+            var{done,value}=await reader.read();if(done)break;
+            buf+=dec.decode(value,{stream:true});
+            var lines=buf.split('\n');buf=lines.pop()||'';
+            for(var li=0;li<lines.length;li++){
+                var line=lines[li].trim();
+                if(!line||line==='data:[DONE]')continue;
+                if(line.startsWith('data: ')){
+                    try{
+                        var dj=JSON.parse(line.slice(6));
+                        var ct=dj.choices&&dj.choices[0]&&dj.choices[0].delta&&dj.choices[0].delta.content;
+                        if(ct){full+=ct;if(onChunk)onChunk(ct,full);}
+                    }catch(e){}
+                }
+            }
+        }
+        if(onDone)onDone(full);
+    }catch(e){
+        if(onErr)onErr(e);
+    }
+}
+
+function aiParse(text){
+    if(!text)return{type:'narrative',content:text||'\uFF08\u65E0\u54CD\u5E94\uFF09',choices:[
+        {t:'\u7EE7\u7EED\u524D\u8FDB',ac:{}},{t:'\u4F11\u606F\u7247\u523B',ac:{emotion:5}},{t:'\u627E\u540C\u4E8B\u804A\u5929',ac:{communication:3}}
+    ]};
+    try{return JSON.parse(text);}catch(e){}
+    var m=text.match(/```(?:json)?\s*([\s\S]*?)```/);
+    if(m)try{return JSON.parse(m[1].trim());}catch(e){}
+    var si=text.indexOf('{'),ei=text.lastIndexOf('}');
+    if(si!==-1&&ei>si)try{return JSON.parse(text.slice(si,ei+1));}catch(e){}
+    return{type:'narrative',content:text,choices:[
+        {t:'\u7EE7\u7EED\u4E86\u89E3\u60C5\u51B5',ac:{knowledge:2}},
+        {t:'\u627E\u4EBA\u5E2E\u5FD9',ac:{communication:3}},
+        {t:'\u5148\u8BB0\u5F55\u4E0B\u6765',ac:{skill:1}}
+    ]};
+}
+
+// ==================== UI HELPERS ====================
+function setScene(title,icon,time){
+    $('scTitle').textContent=title;$('scIcon').textContent=icon;$('scTime').textContent=time;
+}
+function clearStory(){$('storyText').innerHTML='';$('npcContainer').innerHTML='';$('choicesArea').innerHTML='';$('contArea').style.display='none';}
+
+// Show static story text with typing effect
+async function showText(texts,spd){
+    var c=$('storyText');c.innerHTML='';
+    for(var ti=0;ti<texts.length;ti++){
+        var p=document.createElement('p');c.appendChild(p);
+        var txt=texts[ti];
+        for(var ci=0;ci<txt.length;ci++){
+            p.textContent+=txt[ci];
+            await sleep(spd||15);
+        }
+        await sleep(80);
+    }
+    c.scrollTop=c.scrollHeight;
+}
+
+// Show parsed content instantly
+function setText(texts){
+    var c=$('storyText');c.innerHTML='';
+    for(var ti=0;ti<texts.length;ti++){
+        var p=document.createElement('p');p.textContent=texts[ti];c.appendChild(p);
+    }
+    c.scrollTop=c.scrollHeight;
+}
+
+// NEW: Stream AI text with typewriter effect - shows clean text only
+async function streamAIText(fullText,speedPerChar){
+    speedPerChar=speedPerChar||12;
+    var c=$('storyText');
+    var existingPs=c.querySelectorAll(':scope > p:not(.str)');
+    // Create or reuse the streaming paragraph
+    var sp=c.querySelector('p.str');
+    if(!sp){sp=document.createElement('p');sp.className='str';c.appendChild(sp);}
+    // Clear previous stream content but keep it visible
+    sp.textContent='';
+    // Add cursor
+    var cur=document.createElement('span');cur.className='typing-cursor';cur.innerHTML='&nbsp;';
+    sp.appendChild(cur);
+    
+    for(var i=0;i<fullText.length;i++){
+        // Insert before cursor
+        cur.insertAdjacentText('beforebegin',fullText[i]);
+        c.scrollTop=c.scrollHeight;
+        await sleep(speedPerChar);
+    }
+    // Remove cursor when done
+    cur.remove();
+    sp.classList.remove('str');
+    c.scrollTop=c.scrollHeight;
+}
+
+function showChoices(choices){
+    var area=$('choicesArea');area.innerHTML='';
+    for(var i=0;i<choices.length;i++){
+        var ch=choices[i],btn=document.createElement('button');
+        btn.className='cb';
+        if(ch.tp==='skill')btn.className+=' t-sk';
+        else if(ch.tp==='social')btn.className+=' t-so';
+        else if(ch.tp==='risky')btn.className+=' t-rk';
+        var dis=false;
+        if(ch.req){
+            for(var rk in ch.req){if((S.player.attrs[rk]||0)<ch.req[rk]){dis=true;break;}}
+        }
+        if(dis)btn.disabled=true;
+        btn.innerHTML='<span class="cn">'+(i+1)+'</span><span>'+ch.t+'</span>';
+        (function(choice){btn.onclick=function(){makeChoice(choice);};})(ch);
+        area.appendChild(btn);
+    }
+}
+function showNPC(data){
+    var c=$('npcContainer');
+    var cls=data.mood==='warm'?'m-w':data.mood==='serious'?'m-s':data.mood==='cold'?'m-c':'';
+    c.innerHTML='<div class="npc-bub '+cls+'"><div class="npa">'+(data.av||'?')+'</div><div class="npb"><div class="npn">'+(data.nm||'?')+'</div><p class="nptx">'+(data.txt||'')+'</p></div></div>';
+}
+function hideNPC(){$('npcContainer').innerHTML='';}
+function setLoading(show,txt){
+    $('ldBox').style.display=show?'flex':'none';
+    if(txt)$('ldTxt').textContent=txt;
+}
+function showCont(v){$('contArea').style.display=v?'block':'none';}
+function updateTopBar(){
+    if(!S)return;
+    $('dispDay').textContent=S.day;
+    $('dispPhase').textContent=S.phase||'\u5C97\u524D\u57F9\u8BAD';
+}
+function updateSidebar(){
+    if(!S)return;
+    $('stName').textContent=S.player.name;$('stLevel').textContent=S.player.level;
+    var ha='';
+    for(var i=0;i<CFG.ATTRS.length;i++){
+        var a=CFG.ATTRS[i],v=S.player.attrs[a[0]]||0;
+        ha+='<div class="sir"><div class="sit"><span class="sic">'+a[2]+'</span><span class="sin">'+a[1]+'</span><span class="siv">'+v+'</span></div>';
+        ha+='<div class="sbo"><div class="sbi f'+a[0].charAt(0)+'" style="width:'+v+'%"></div></div></div>';
+    }
+    $('statAttrs').innerHTML=ha;
+    var rl='';
+    for(var ni=0;ni<NPCS.length;ni++){
+        var n=NPCS[ni],v=getRel(n[0]),cls=v>70?'good':v<30?'bad':'neu';
+        rl+='<div class="ri"><span>'+n[2]+'</span><span style="flex:1;font-size:.78em">'+n[1]+'</span>';
+        rl+='<div class="rbf"><div class="rbi '+cls+'" style="width:'+v+'%"></div></div>';
+        rl+='<span style="font-size:.76em;font-family:monospace;width:24px;text-align:right">'+v+'</span></div>';
+    }
+    $('statRels').innerHTML=rl;
+}
+function showAttrFloat(changes){
+    var f=$('attrFloat');f.innerHTML='';
+    for(var ci=0;ci<changes.length;ci++){
+        var c=changes[ci],cls=c.delta>0?'aup':'adn';
+        var icon='\u2753';
+        for(var ai=0;ai<CFG.ATTRS.length;ai++){if(CFG.ATTRS[ai][0]===c.attr){icon=CFG.ATTRS[ai][2];break;}}
+        f.innerHTML+='<span class="'+cls+'">'+icon+c.attr+(c.delta>0?'+':'')+c.delta+'</span>';
+    }
+    setTimeout(function(){f.innerHTML='';},2500);
+}
+
+// ==================== MEDICAL KNOWLEDGE BASE ====================
+// This knowledge base is injected into AI prompts to ensure clinical accuracy
+var MED_KB = [
+'=== OBSTETRICS KNOWLEDGE BASE (for AI reference) ===',
+'',
+'--- 1. PRENATAL ASSESSMENT ---',
+'- Vital signs: BP<140/90 normal, 140-160/90-109 = mild PIH warning, >=160/110 = severe',
+'- Fundal height: weeks of gestation +/- 2cm (e.g., 28wk = 28cm)',
+'- Fetal movement count: >=10 movements/12h is reassuring, <10 needs NST',
+'- Leopold maneuvers: 4 steps to determine fetal lie, presentation, position',
+'',
+'--- 2. FETAL MONITORING ---',
+'- NST (Non-Stress Test): Reactive = >=2 accelerations (15bpm x 15sec) in 20min. Non-reactive needs further eval.',
+'- CTG (Cardiotocography): Baseline 110-160 bpm normal. Category I = normal, II = indeterminate, III = abnormal',
+'- Biophysical Profile (BPP): Score 8-10 normal, 4-6 equivocal, 0-3 abnormal',
+'- Oxytocin Challenge Test (OCT/Contraction Stress Test): Late decelerations = placental insufficiency',
+'',
+'--- 3. COMMON OB COMPLICATIONS ---',
+'',
+'GDM (Gestational Diabetes Mellitus):',
+'- Diagnosis: OGTT - fasting >=5.1, 1h >=10.0, 2h >=8.5 mmol/L (any one met)',
+'- Management: diet first, insulin if fasting >5.3 or 2h >6.7 on diet',
+'- DKA in pregnancy: RARE in GDM, typically T1DM. Signs: Kussmaul breathing, fruity odor, dehydration',
+'- DKA lab: pH <7.35 (mild), <7.2 (severe); HCO3- <15; glucose usually 20-30+ mmol/L; anion gap >12',
+'- DO NOT confuse GDM with routine hyperglycemia or use wrong thresholds',
+'',
+'Preeclampsia/Eclampsia:',
+'- Diagnosis: BP>=140/90 + proteinuria (>300mg/24h) after 20wks',
+'- Severe features: BP>=160/110, headache/visual changes, epigastric pain, HELLP',
+'- MgSO4 protocol: 4-6g load IV, then 1-2g/h maintenance. Monitor DTRs, RR, urine output',
+'- Eclampsia = preeclampsia + seizure. MgSO4 is first-line anticonvulsant',
+'',
+'Postpartum Hemorrhage (PPH):',
+'- Primary PPH: >500ml vaginal, >1000ml cesarean within 24h after birth',
+'- 4 Ts: Tone (atony - most common), Trauma, Tissue, Thrombin',
+'- Active management: oxytocin 10U IM/IV + controlled cord traction + fundal massage',
+'- Estimated blood loss: weigh pads (1g=1ml), visual estimation underestimates by ~40%',
+'',
+'Shoulder Dystocia:',
+'- HELP mnemonic: Help/Episiotomy, Legs (McRoberts), Pressure (suprapubic), Enter (internal)',
+'- Do NOT pull head! Risk: brachial plexus injury, hypoxic injury if >5min delivery',
+'- McRoberts: sharply flex maternal thighs onto abdomen, increases pelvic diameter 8mm',
+'',
+'Preterm Labor (<37wks):',
+'- Tocolytics: nifedipine (first-line), indomethacin (<32wks), terbutaline',
+'- Steroids: betamethasone 12mg IM x2 doses 24h apart for fetal lung maturity (24-34wks)',
+'- MgSO4 neuroprotection: for impending delivery <32wks, reduces cerebral palsy risk',
+'',
+'--- 4. LABOR STAGES ---',
+'- Stage 1: Latent (0-6cm, variable contractions) → Active (6-10cm, regular q2-3min)',
+'- Stage 2: Full dilation to birth. Primipara up to 3h, Multipara up to 2h',
+'- Stage 3: Placenta delivery. Normal <30min, active management reduces PPH risk by 60%',
+'- Cervical exam: dilation, effacement (%), station (-3 to +3), position (OA, OP, OT, transverse)',
+'',
+'--- 5. NEWBORN CARE ---',
+'- Apgar at 1min and 5min: Appearance, Pulse, Grimace, Activity, Respiration (0-2 each, total 0-10)',
+'- 7-10 = normal, 4-6 = moderate depression, 0-3 = severe (needs resuscitation)',
+'- Delayed cord clamping: 30-60 sec for term vigorous infants, improves iron stores',
+'- Skin-to-skin contact immediately after birth promotes bonding and breastfeeding',
+'',
+'--- 6. MEDICATIONS COMMONLY USED ---',
+'- Oxytocin (Pitocin): labor augmentation, PPH prevention. Max 30-40 mU/min',
+'- Misoprostol (PGE1): cervical ripening, labor induction. 25mcg vaginal q3-6h',
+'- Terbutaline: uterine relaxer for tachysystole. 0.25mg SQ',
+'- Carboprost (Hemabate): for atonic PPH unresponsive to oxytocin. 250mcg IM q15min-2h max 2mg',
+'',
+'=== END OF KNOWLEDGE BASE ==='
+].join('\n');
+
+// ==================== SYSTEM PROMPT ====================
+var SYS_PROMPT = "You are a medical-themed text RPG game AI engine for '\u4EA7\u623F\u65E5\u8BB0'. Player is a midwife intern in a 180-day obstetrics rotation.\n\n"+MED_KB+"\n\n=== WRITING RULES ===\n- Second person ('you') in immersive Chinese prose\n- Sensory details: smells (amniotic fluid, lochia, antiseptic), sounds (fetal monitor beeps, maternal moaning, newborn cry), tactile (uterine contractions, skin warmth)\n- NPC dialogue matches personality: Zhang stern but caring, Xiaomei peer support, patients anxious/vulnerable\n- Show inner thoughts naturally\n- Clinical decisions follow: Assess → Recognize abnormal → Act → Reassess\n- Every choice has meaningful trade-offs\n\n=== JSON OUTPUT ===\n{\"type\":\"narrative|dialog|event\",\"content\":\"(prose 200-500 chars)\",\"choices\":[{\"text\":\"...\",\"attrChange\":{},\"type\":\"normal|skill|risky|social\"}]}\nDialog adds: npcId, npcName, dialogText, mood\n\n=== NPCs ===\n"+NPCS.map(function(n){return n[1]+'('+n[3]+'): '+n[4]}).join('\n');
+
+// ==================== MAIN CONTROLLER ====================
+var selTrait=null,selBonus=null,currentSceneObj=null;
+
+function initGame(){
+    console.log('[DD] Init...');
+    aiLoadCfg();
+    
+    if(hasShow()){$('btnContinue').style.display='';}
+    
+    // Render trait cards
+    var tg=$('traitGrid');tg.innerHTML='';
+    for(var ti=0;ti<CFG.TRAITS.length;ti++){
+        var t=CFG.TRAITS[ti],d=document.createElement('div');
+        d.className='tc';d.dataset.id=t[0];
+        d.innerHTML='<span class="tci">'+t[1]+'</span><span class="tcn">'+t[2]+'</span><p class="tcd">'+t[3]+'</p>';
+        d.onclick=function(){selectTrait(this);};tg.appendChild(d);
+    }
+    
+    // Render bonus cards  
+    var bg=$('bonusGrid');bg.innerHTML='';
+    for(var bi=0;bi<CFG.BONUSES.length;bi++){
+        var b=CFG.BONUSES[bi],d=document.createElement('div');
+        d.className='bc';d.dataset.id=b[0];
+        var bVal=b[3]?'+'+Object.keys(b[3])[0]+'25':'';
+        d.innerHTML='<span>'+b[1]+'</span><span>'+b[2]+'</span><small>'+bVal+'</small>';
+        d.onclick=function(){selectBonus(this);};bg.appendChild(d);
+    }
+    
+    // Bind buttons
+    $('btnStart').onclick=startNewGame;
+    $('btnContinue').onclick=showLoadModal;
+    $('btnSet').onclick=openSettings;
+    $('btnBack').onclick=function(){showScreen('title');};
+    $('btnConfirm').onclick=confirmChar;
+    $('inpName').oninput=checkCharReady;
+    $('btnStats').onclick=toggleSidebar;
+    $('btnSave').onclick=doSave;
+    $('btnSet2').onclick=openSettings;
+    $('btnCloseLoad').onclick=closeModals;
+    $('btnSaveSet').onclick=saveSettings;
+    $('btnContinueG').onclick=advanceFromCont;
+    $('btnRetry').onclick=backToTitle;
+    
+    var navBtns=document.querySelectorAll('.nb');
+    for(var ni=0;ni<navBtns.length;ni++){
+        (function(loc){navBtns[ni].onclick=function(){goToLoc(loc);};})(navBtns[ni].dataset.loc);
+    }
+    
+    console.log('[DD] Ready!');
+}
+
+function selectTrait(el){
+    document.querySelectorAll('#traitGrid .tc').forEach(function(x){x.classList.remove('sel');});
+    el.classList.add('sel');selTrait=el.dataset.id;
+    checkCharReady();updateAttrPreview();
+}
+function selectBonus(el){
+    document.querySelectorAll('#bonusGrid .bc').forEach(function(x){x.classList.remove('sel');});
+    el.classList.add('sel');selBonus=el.dataset.id;
+    checkCharReady();updateAttrPreview();
+}
+
+function updateAttrPreview(){
+    if(!selTrait||!selBonus){$('attrPreview').style.display='none';return;}
+    $('attrPreview').style.display='';
+    var html='';
+    for(var i=0;i<CFG.ATTRS.length;i++){
+        var a=CFG.ATTRS[i],v=a[3];
+        for(var t=0;t<CFG.TRAITS.length;t++){if(CFG.TRAITS[t][0]===selTrait&&CFG.TRAITS[t][4][a[0]])v+=CFG.TRAITS[t][4][a[0]];}
+        for(var b=0;b<CFG.BONUSES.length;b++){if(CFG.BONUSES[b][0]===selBonus&&CFG.BONUSES[b][3][a[0]])v+=CFG.BONUSES[b][3][a[0]];}
+        v=Math.max(0,Math.min(100,v));
+        var fc={knowledge:'fk',skill:'fsk',emotion:'fe',resilience:'fr',communication:'fc'};
+        html+='<div class="ar"><span class="al">'+a[1]+'</span><div class="abw"><div class="abf '+(fc[a[0]]||'fk')+'" style="width:'+v+'%"></div></div><span class="av">'+v+'</span></div>';
+    }
+    $('attrBars').innerHTML=html;
+}
+function checkCharReady(){$('btnConfirm').disabled=!($('inpName').value.trim()&&selTrait&&selBonus);}
+
+function startNewGame(){
+    selTrait=null;selBonus=null;$('inpName').value='';
+    document.querySelectorAll('.tc,.bc').forEach(function(x){x.classList.remove('sel');});
+    $('attrPreview').style.display='none';$('btnConfirm').disabled=true;
+    showScreen('create');
+}
+
+function confirmChar(){
+    newGame({name:$('inpName').value.trim(),trait:selTrait,bonus:selBonus});
+    showScreen('game');updateTopBar();updateSidebar();
+    playScene(STORIES['start']);
+}
+
+async function playScene(scene){
+    setScene(scene.title,scene.icon,scene.time);
+    S.location=scene.loc||S.location;clearStory();
+    await showText(scene.text,parseInt(localStorage.getItem('dd_spd')||'15'));
+    if(scene.choices)showChoices(scene.choices);
+}
+
+async function makeChoice(choice){
+    if(!choice)return;
+    S.stats.cm=(S.stats.cm||0)+1;
+    
+    // Record the player's choice in story text BEFORE clearing choices
+    var choiceP=document.createElement('p');
+    choiceP.style.cssText='color:var(--pink);font-style:italic;margin:1em 0;padding-left:2em;border-left:3px solid var(--pink)';
+    choiceP.textContent='\u25B6 '+choice.t;
+    $('storyText').appendChild(choiceP);
+    
+    if(choice.ac&&Object.keys(choice.ac).length>0){
+        var changes=modAttr(choice.ac);showAttrFloat(changes);updateSidebar();
+    }
+    addExp(8+Math.floor(Math.random()*8));
+    hideNPC();setLoading(false);showCont(false);
+    // Clear choices area AFTER recording
+    $('choicesArea').innerHTML='';
+    
+    if(currentSceneObj&&currentSceneObj.npcAfterChoice){
+        var nc=currentSceneObj.npcAfterChoice;
+        var idx=currentSceneObj.choices.indexOf(choice);
+        if(idx>=0&&idx<nc.responses.length){
+            var nid=nc.npcId,np=null;
+            for(var ni=0;ni<NPCS.length;ni++){if(NPCS[ni][0]===nid){np=NPCS[ni];break;}}
+            showNPC({av:np?np[2]:'\u2753',nm:np?np[1]: '?',txt:nc.responses[idx],mood:nc.moods?nc.moods[idx]:'normal'});
+            if(nid)modRel(nid,(choice.ac&&choice.ac.communication)?3:1);
+            await sleep(1400);hideNPC();
+        }
+    }
+    currentSceneObj=null;
+    
+    if(localStorage.getItem('dd_auto')!=='false')saveGame(0);
+    
+    // Advance to next scene
+    callAI('choice',choice);
+    checkEndResult();
+}
+
+// ==================== AI CALLER (FIXED: no raw JSON shown) ====================
+async function callAI(action,ctx){
+    setLoading(true,'AI \u6B63\u5728\u6784\u601D\u5267\u60C5...');
+    var statePrompt='Day '+S.day+', Phase='+S.phase+', Level=Lv.'+S.player.level;
+    var userPrompts={
+        start:'Game start! Generate opening scene.',
+        choice:'Player chose "'+(ctx.t||'')+'". Continue story.',
+        explore:'Player visits '+CFG.LOCS[S.location?S.location:'office'][0]+'. Generate event.',
+        random:'Day '+S.day+', location='+S.location+'. Generate random event.'
+    };
+    
+    // FIX: Collect all AI output internally, don't show until done
+    var allText='';
+    await aiCall(
+        [{role:'system',content:SYS_PROMPT+'\n\nCurrent: Day '+S.day+'/'+CFG.MAX_DAY+', Phase: '+S.phase+', Attrs: '+JSON.stringify(S.player.attrs)},
+         {role:'user',content:userPrompts[action]||JSON.stringify(ctx)}],
+        function(chunk,text){
+            // Just collect, do NOT display during streaming
+            allText=text;
+            // Update loading hint to show progress
+            var dots=''.pad(Math.min(10,Math.floor(allText.length/20)),'.');
+            setLoading(true,'AI \u6B63\u5728\u5199\u4F5C'+dots);
+        },
+        function(text){
+            setLoading(false);
+            console.log('[DD] AI full response:', text.substring(0,200));
+            var parsed=aiParse(text);
+            handleAIResult(parsed);
+        },
+        function(err){
+            setLoading(false);
+            notify('AI \u9519\u8BEF: '+err.message,'error','\u274C');
+            fallbackScene();
+        }
+    );
+}
+
+// Handle parsed AI result - display clean formatted content
+function handleAIResult(d){
+    setLoading(false);
+    switch(d.type){
+        case'narrative':
+            if(d.content)typeWriteContent(d.content);
+            if(d.choices)showChoices(d.choices.map(function(c){
+                return{t:c.text,ac:c.attrChange||{},tp:c.type,req:c.requiresAttr};
+            }));
+            break;
+        case'dialog':
+            if(d.dialogText){
+                var npAv='\u2753';
+                for(var ni=0;ni<NPCS.length;ni++){if(NPCS[ni][0]===d.npId){npAv=NPCS[ni][2];break;}}
+                showNPC({av:npAv,nm:d.npName||'?',txt:d.dialogText,mood:d.mood||'normal'});
+                if(d.npId)modRel(d.npId,Math.random()>.5?3:-1);
+            }
+            if(d.choices)showChoices(d.choices.map(function(c){
+                return{t:c.text,ac:c.attrChange||{},tp:c.type,req:c.requiresAttr};
+            }));
+            break;
+        case'event':
+            if(d.title)setScene(d.title,'\uD83D\uDCCC','');
+            if(d.content){
+                var ps=[d.content];
+                var existing=[];
+                var existingPs=$('storyText').querySelectorAll('p:not(.str)');
+                for(var ei=0;ei<existingPs.length;ei++)existing.push(existingPs[ei].textContent);
+                setText(existing.concat(ps));
+            }
+            if(d.choices)showChoices(d.choices.map(function(c){
+                return{t:c.text,ac:c.attrChange||{},tp:c.type,req:c.requiresAttr};
+            }));
+            break;
+        default:
+            if(d.content)typeWriteContent(d.content);
+            if(d.choices)showChoices(d.choices.map(function(c){
+                return{t:c.text,ac:c.attrChange||{},tp:c.type,req:c.requiresAttr};
+            }));
+    }
+    updateSidebar();
+}
+
+// NEW: Type out content with typewriter effect (clean text only, no JSON)
+async function typeWriteContent(content){
+    if(!content)return;
+    var c=$('storyText');
+    // Remove any leftover streaming paragraph
+    var oldStr=c.querySelector('p.str');
+    if(oldStr)oldStr.remove();
+    // Create new paragraph for this content
+    var p=document.createElement('p');p.className='str';c.appendChild(p);
+    var spd=parseInt(localStorage.getItem('dd_spd')||'12');
+    
+    for(var i=0;i<content.length;i++){
+        p.textContent+=content[i];
+        c.scrollTop=c.scrollHeight;
+        await sleep(spd);
+    }
+    // Mark as normal paragraph after done
+    p.classList.remove('str');
+    c.scrollTop=c.scrollHeight;
+}
+
+function fallbackScene(){
+    var fb=[
+        {
+            content:'\u4F60\u5728\u8D70\u5ECA\u9047\u5230\u4E86\u6653\u6885\u3002\n\n\u201C\u563F\uFF01\u4F60\u542C\u8BF4\u4E86\u5417\uFF1F5\u5E8A\u7684\u80CE\u5FC3\u4E0D\u592A\u7A33\uFF0C\u5F20\u8001\u5E08\u8FC7\u53BB\u4E86\u3002',
+            choices:[
+                {t:'\u8D76\u7D27\u53BB\u770B\u770B',ac:{skill:5,resilience:3}},
+                {t:'\u5411\u6653\u6885\u4E86\u89E3\u60C5\u51B5',ac:{communication:5,knowledge:2}}
+            ]
+        },
+        {
+            content:'\u62A4\u58EB\u7AD9\u7684\u7535\u8BDF\u53C8\u54CD\u4E86\u3002\n\n\u201C\u4F60\u597D\u2026\u2026\u597D\u7684\uFF0C\u9A6C\u4E0A\u5B89\u6392\u3002\u201D',
+            choices:[
+                {t:'\u53BB\u51C6\u5907\u8BBE\u5907',ac:{skill:8,resilience:5},tp:'skill'},
+                {t:'\u786E\u8BA4\u8BE6\u7EC6\u60C5\u51B5',ac:{knowledge:6,communication:3}}
+            ]
+        }
+    ];
+    var picked=fb[Math.floor(Math.random()*fb.length)];
+    typeWriteContent(picked.content);
+    showChoices(picked.choices);
+}
+
+function goToLoc(loc){
+    S.location=loc;
+    document.querySelectorAll('.nb').forEach(function(b){b.classList.toggle('on',b.dataset.loc===loc);});
+    var info=CFG.LOCS[loc]||CFG.LOCS.office;
+    setScene(info[0],info[1],'');clearStory();
+    callAI('explore',{loc:loc});
+}
+
+function advanceFromCont(){
+    showCont(false);
+    if(Math.random()<.3){
+        var res=advanceDay();updateTopBar();
+        if(res.changed)notify('\u8FDB\u5165\u65B0\u9636\u6BB5: '+res.phase,'info','\uD83D\uDCC5');
+        callAI('time_adv',{});
+    }else{
+        callAI('random',{});
+    }
+    checkEndResult();
+}
+
+function toggleSidebar(){$('statsBar').classList.toggle('open');}
+function doSave(){if(saveGame(0))notify('\u6E38\u620F\u5DF2\u4FDD\u5B58 \u2705','success');else notify('\u4FDD\u5B58\u5931\u8D25 \u274C','error');}
+
+function openSettings(){
+    var m=$('setModal');m.style.display='flex';
+    if(AIcfg.model)$('setModel').value=AIcfg.model;
+}
+function closeModals(){$('setModal').style.display='none';$('loadModal').style.display='none';}
+function saveSettings(){
+    AIcfg.model=$('setModel').value;aiSaveCfg();
+    localStorage.setItem('dd_spd',$('setSpeed').value);
+    localStorage.setItem('dd_auto',$('setAuto').checked);
+    closeModals();
+    notify('\u8BEF\u7F6E\u5DF2\u4FDD\u5B58 \u2705','success');
+}
+
+function showLoadModal(){
+    closeModals();var m=$('loadModal');m.style.display='flex';
+    var sl=$('slotList');sl.innerHTML='';
+    for(var i=0;i<3;i++){
+        var d=null;
+        try{d=JSON.parse(localStorage.getItem('dd_s'+i));}catch(e){}
+        if(d){
+            var di=document.createElement('div');di.className='ssitem';
+            di.innerHTML='<strong>\u5B58\u6863'+(i+1)+'</strong><div class="ssmeta">'+d.player.name+'\u00B7\u7B2C'+d.day+'\u5929</div>';
+            (function(slot){di.onclick=function(){doLoad(slot);};})(i);
+            sl.appendChild(di);
+        }else{
+            sl.innerHTML+='<div class="ssitem empty"><span>\u7A7A\u5B58\u6863</span></div>';
+        }
+    }
+}
+function doLoad(slot){
+    var d=loadGame(slot);
+    if(d){showScreen('game');updateTopBar();updateSidebar();notify('\u8BFB\u6863\u6210\u529F \u2705','success');callAI('resume',{});}
+    else{notify('\u5B58\u6863\u635F\u574F \u274C','error');}
+}
+
+function hasShow(){
+    for(var i=0;i<3;i++)if(localStorage.getItem('dd_s'+i))return true;
+    return!!localStorage.getItem('dd_as');
+}
+function backToTitle(){
+    S=null;if(hasShow()){$('btnContinue').style.display='';}
+    showScreen('title');
+}
+function checkEndResult(){
+    var r=checkEnd();
+    if(r&&r.ended)showEnding(r);
+}
+
+function showEnding(end){
+    $('endIcon').textContent=end.icon||'\u2728';
+    $('endTitle').textContent=end.title;
+    $('endDesc').textContent=end.desc;
+    if(end.score!==undefined){
+        var sg=$('scoreGrid'),a=S.player.attrs;
+        var names={knowledge:'\u4E13\u4E1A\u77E5\u8BC6',skill:'\u64CD\u4F5C\u6280\u80FD',emotion:'\u60C5\u7EEA\u7BA1\u7406',resilience:'\u6297\u538B\u80FD\u529B',communication:'\u6C9F\u901A\u80FD\u529B'};
+        sg.innerHTML=
+            '<div class="sci"><div class="sl">\u7EFC\u5408\u8BC4\u5206</div><div class="sv">'+Math.round(end.score)+'</div></div>'+
+            '<div class="sci"><div class="sl">\u7B49\u7EA7</div><div class="sv">Lv.'+S.player.level+'</div></div>'+
+            '<div class="sci"><div class="sl">\u53C2\u4E0E\u63A5\u751F</div><div class="sv">'+(S.stats.da||0)+'</div></div>'+
+            '<div class="sci"><div class="sl">\u72EC\u7ACB\u63A5\u751F</div><div class="sv">'+(S.stats.ds||0)+'</div></div>';
+        for(var k in a){
+            sg.innerHTML+='<div class="sci"><div class="sl">'+(names[k]||k)+'</div><div class="sv">'+a[k]+'</div></div>';
+        }
+    }
+    showScreen('end');
+}
+
+// ==================== BOOT ====================
+document.addEventListener('DOMContentLoaded',function(){
+    try{
+        initGame();
+        console.log('[DD] Init OK \u2705');
+        var bs=document.getElementById('btnStart');
+        if(bs)bs.onclick=startNewGame;
+        var bset=document.getElementById('btnSet');
+        if(bset)bset.onclick=openSettings;
+    }catch(e){
+        console.error('[DD] Init FAIL:',e);
+        document.getElementById('title-screen').innerHTML+='<p style="color:red;margin-top:20px;padding:20px;background:rgba(255,0,0,.1);border-radius:10px">ERROR: '+e.message+'<br><small>Line: '+(e.lineNumber||'?')+'</small></p>';
+    }
+});
+
+// 微信JSSDK初始化（部署后配置真实参数）
+function initWXShare(){
+    if(!window.WeixinJSBridge && !window.wx) return;
+    if(window.wx){
+        wx.config({
+            debug: false,
+            appId: WX_CONFIG.appId,
+            timestamp: WX_CONFIG.timestamp,
+            nonceStr: WX_CONFIG.nonceStr,
+            signature: WX_CONFIG.signature,
+            jsApiList: ['updateAppMessageShareData','updateTimelineShareData']
+        });
+        wx.ready(function(){
+            wx.updateAppMessageShareData({
+                title: '产房日记 - 180天助产士实习',
+                desc: '文字RPG互动小说 | 你能在产房里成长为一名合格的助产士吗？',
+                link: location.href,
+                imgUrl: location.origin + '/share-icon.png' // 部署后替换
+            });
+            wx.updateTimelineShareData({
+                title: '产房日记 - 180天助产士实习',
+                link: location.href,
+                imgUrl: location.origin + '/share-icon.png'
+            });
+        });
+    }
+}
+// 禁止微信下拉刷新
+if(typeof WeixinJSBridge!=='undefined'){
+    WeixinJSBridge.call('disablePullToRefresh');
+}
+document.addEventListener('WeixinJSBridgeReady', function(){
+    WeixinJSBridge.call('disablePullToRefresh');
+});
+</script>
+</body>
+</html>
